@@ -1,0 +1,72 @@
+﻿@model PagedList.IPagedList<AspNetMvcFoad2025.Models.Colis>
+@using PagedList.Mvc
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Index</h2>
+<div id="divSearch">
+    @using (Html.BeginForm("Index", "Colis", FormMethod.Get))
+    {
+        <p>
+        Libelle: @Html.TextBox("Libelle", ViewBag.Libelle as string, new { @class = "form-control" })
+            <br/>
+        <input type="submit" value="Rechercher" class="glyphicon glyphicon-search btn btn-info" />
+        </p>
+    }
+</div>
+
+<p>
+    @Html.ActionLink("Nouveau Colis", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.FirstOrDefault().CodeColis)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.FirstOrDefault().LibelleColis)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.FirstOrDefault().DescriptionColis)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.FirstOrDefault().PoidsColis)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.FirstOrDefault().TypeColis)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.CodeColis)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.LibelleColis)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.DescriptionColis)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.PoidsColis)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.TypeColis)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.IdColis }) |
+            @Html.ActionLink("Détails", "Details", new { id=item.IdColis }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.IdColis })
+        </td>
+    </tr>
+}
+
+</table>
+<br />
+Page @(Model.PageCount<Model.PageNumber? 0:Model.PageNumber) / @Model.PageCount
+@Html.PagedListPager(Model, page=>Url.Action("Index", new { page, Libelle=ViewBag.Libelle }))
